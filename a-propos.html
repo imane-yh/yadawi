@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="À propos de Yadawi : notre mission, nos valeurs et notre équipe.">
+  <title>À propos — Yadawi</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="about">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Yadawi">
+        <span class="logo-mark">ي</span>
+        <span>
+          <span class="logo-name">Yadawi <span>يدوي</span></span>
+          <span class="logo-tagline" data-i18n="brand.tagline">ARTISANAT ALGÉRIEN</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+          <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+          <li><a class="active" href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Langue">
+          <button class="lang-option" type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <span aria-hidden="true">|</span>
+          <button class="lang-option" type="button" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <a class="icon-btn" id="search-btn" href="boutique.html" aria-label="Rechercher" data-i18n-aria="nav.search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        </a>
+        <a class="icon-btn" href="contact.html" aria-label="Mon compte" data-i18n-aria="nav.account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        </a>
+        <a class="icon-btn" href="commande.html" aria-label="Panier" data-i18n-aria="nav.cart">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2.4-8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+        <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+        <li><a href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="about-hero">
+      <div class="container">
+        <span class="eyebrow">YADAWI</span>
+        <h1 data-i18n="about.heroTitle">L'artisanat algérien mérite d'être vu</h1>
+        <p data-i18n="about.heroText">Une plateforme pour découvrir, comprendre et offrir le meilleur du fait main algérien.</p>
+      </div>
+    </section>
+
+    <!-- ===== Notre mission ===== -->
+    <section class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow">NOTRE RAISON D'ÊTRE</span>
+        <h2 class="section-title" data-i18n="about.mission.title">Notre mission</h2>
+        <p class="section-text" data-i18n="about.mission.text">Promouvoir l'artisanat algérien fait main et rapprocher les artisans des clients dans un espace clair et fiable.</p>
+      </div>
+    </section>
+
+    <!-- ===== Nos valeurs ===== -->
+    <section class="section-tight container" style="padding-block-end:70px">
+      <h2 class="section-title reveal" data-i18n="about.values.title">Nos valeurs</h2>
+      <div class="grid grid-4" style="margin-block-start:24px">
+        <article class="info-card reveal"><div class="info-icon">✦</div><h3 data-i18n="about.value1.title">Authenticité</h3><p data-i18n="about.value1.text">Des produits réellement fabriqués à la main, présentés avec leur histoire et leur origine.</p></article>
+        <article class="info-card reveal"><div class="info-icon">◇</div><h3 data-i18n="about.value2.title">Transparence</h3><p data-i18n="about.value2.text">Prix, matériaux et artisan affichés clairement sur chaque fiche produit.</p></article>
+        <article class="info-card reveal"><div class="info-icon">❖</div><h3 data-i18n="about.value3.title">Savoir-faire local</h3><p data-i18n="about.value3.text">Nous mettons en avant les techniques et les particularités de chaque région.</p></article>
+        <article class="info-card reveal"><div class="info-icon">✓</div><h3 data-i18n="about.value4.title">Confiance</h3><p data-i18n="about.value4.text">Des informations claires sur le vendeur, le paiement et la livraison.</p></article>
+      </div>
+    </section>
+
+    <!-- ===== Comment ça marche ===== -->
+    <section class="section-tight container" style="padding-block-end:70px">
+      <h2 class="section-title reveal" data-i18n="about.steps.title">Comment ça marche</h2>
+      <div class="grid grid-4" style="margin-block-start:24px">
+        <article class="step-card reveal"><div class="step-num">1</div><h3 data-i18n="about.step1">Choisir un produit</h3></article>
+        <article class="step-card reveal"><div class="step-num">2</div><h3 data-i18n="about.step2">Passer commande</h3></article>
+        <article class="step-card reveal"><div class="step-num">3</div><h3 data-i18n="about.step3">Confirmation par téléphone</h3></article>
+        <article class="step-card reveal"><div class="step-num">4</div><h3 data-i18n="about.step4">Livraison dans votre wilaya</h3></article>
+      </div>
+    </section>
+
+    <!-- ===== L'équipe ===== -->
+    <section class="section-tight container" style="padding-block-end:70px">
+      <h2 class="section-title reveal" data-i18n="about.team.title">L'équipe</h2>
+      <p class="section-text reveal" data-i18n="about.team.text">Les noms ci-dessous sont des exemples : modifiez-les facilement dans le code.</p>
+      <div class="grid grid-3" style="margin-block-start:24px">
+        <article class="team-card reveal"><img src="assets/6.jpeg" alt="Portrait"><h3>Hadil Ouyahia</h3><p data-i18n="about.role1">Fondatrice &amp; direction artistique</p></article>
+        <article class="team-card reveal"><img src="assets/5.jpeg" alt="Portrait"><h3>Maissa Imane</h3><p data-i18n="about.role2">Développement &amp; produit</p></article>
+        <article class="team-card reveal"><img src="assets/1.jpeg" alt="Portrait"><h3>Mouna Yahiaoui</h3><p data-i18n="about.role3">Communication &amp; relation artisans</p></article>
+      </div>
+    </section>
+
+    <!-- ===== Counters ===== -->
+    <section class="section-tight container" style="padding-block-end:80px">
+      <div class="counter-panel" id="counter-panel">
+        <h2 data-i18n="about.counters.title">Yadawi en chiffres</h2>
+        <div class="grid grid-3" style="margin-block-start:24px">
+          <div class="counter-item"><span class="counter-num" data-counter="45">0</span><span class="counter-label" data-i18n="about.counter1">Artisans</span></div>
+          <div class="counter-item"><span class="counter-num" data-counter="120">0</span><span class="counter-label" data-i18n="about.counter2">Produits</span></div>
+          <div class="counter-item"><span class="counter-num" data-counter="58">0</span><span class="counter-label" data-i18n="about.counter3">Wilayas livrées</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 data-i18n="footer.help.title">Aide &amp; Contact</h3>
+        <ul>
+          <li><a href="contact.html#faq" data-i18n="footer.help.faq">FAQ</a></li>
+          <li><a href="commande.html" data-i18n="footer.help.shipping">Livraison / Retours</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pay.title">Paiement sécurisé</h3>
+        <ul>
+          <li data-i18n="footer.pay.methods">CIB · Edahabia · BaridiMob</li>
+          <li data-i18n="footer.pay.cod">Paiement à la livraison</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.ship.title">Livraison en Algérie</h3>
+        <ul>
+          <li><a href="commande.html" data-i18n="footer.ship.track">Suivi de commande</a></li>
+          <li><a href="a-propos.html" data-i18n="footer.ship.conditions">Conditions de livraison</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.social.title">Suivez-nous</h3>
+        <ul>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer.copyright">© 2026 Yadawi · Tous droits réservés · Mentions légales</div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contactez l'équipe Yadawi pour une question ou une commande personnalisée.">
+  <title>Contact — Yadawi</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="contact">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Yadawi">
+        <span class="logo-mark">ي</span>
+        <span>
+          <span class="logo-name">Yadawi <span>يدوي</span></span>
+          <span class="logo-tagline" data-i18n="brand.tagline">ARTISANAT ALGÉRIEN</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+          <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+          <li><a href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+          <li><a class="active" href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Langue">
+          <button class="lang-option" type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <span aria-hidden="true">|</span>
+          <button class="lang-option" type="button" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <a class="icon-btn" id="search-btn" href="boutique.html" aria-label="Rechercher" data-i18n-aria="nav.search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        </a>
+        <a class="icon-btn" href="contact.html" aria-label="Mon compte" data-i18n-aria="nav.account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        </a>
+        <a class="icon-btn" href="commande.html" aria-label="Panier" data-i18n-aria="nav.cart">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2.4-8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+        <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+        <li><a href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow">YADAWI</span>
+      <h1 data-i18n="contact.title">Contact</h1>
+      <p class="section-text" data-i18n="contact.intro">Une question, une commande personnalisée ou une envie de rejoindre Yadawi ? Écrivez-nous.</p>
+    </section>
+
+    <!-- ===== Form + contact details ===== -->
+    <div class="contact-layout">
+      <section class="panel">
+        <h2 data-i18n="contact.formTitle">Écrivez-nous</h2>
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name" data-i18n="field.name">Nom</label>
+              <input id="c-name" name="name" type="text" autocomplete="name">
+              <span class="field-error" id="error-c-name"></span>
+            </div>
+            <div class="field">
+              <label for="c-email" data-i18n="field.email">Email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email">
+              <span class="field-error" id="error-c-email"></span>
+            </div>
+            <div class="field">
+              <label for="c-phone" data-i18n="field.phone">Téléphone</label>
+              <input id="c-phone" name="phone" type="tel" inputmode="numeric" maxlength="10">
+              <span class="field-error" id="error-c-phone"></span>
+            </div>
+            <div class="field">
+              <label for="c-subject" data-i18n="field.subject">Sujet</label>
+              <select id="c-subject" name="subject">
+                <option value="">—</option>
+                <option value="general" data-i18n="contact.subject.general">Question générale</option>
+                <option value="order" data-i18n="contact.subject.order">Suivi de commande</option>
+                <option value="partner" data-i18n="contact.subject.partner">Devenir artisan partenaire</option>
+                <option value="other" data-i18n="contact.subject.other">Autre</option>
+              </select>
+              <span class="field-error" id="error-c-subject"></span>
+            </div>
+            <div class="field full">
+              <label for="c-message" data-i18n="field.message">Message</label>
+              <textarea id="c-message" name="message"></textarea>
+              <span class="field-error" id="error-c-message"></span>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-block" type="submit" style="margin-block-start:18px" data-i18n="contact.send">Envoyer le message</button>
+          <p class="form-success hidden" id="contact-success" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="contact-info-card">
+        <h2 data-i18n="contact.infoTitle">Nos coordonnées</h2>
+        <dl>
+          <dt data-i18n="contact.phoneLabel">Téléphone</dt>
+          <dd>+213 550 12 34 56</dd>
+          <dt data-i18n="contact.emailLabel">Email</dt>
+          <dd>bonjour@yadawishop.com</dd>
+          <dt data-i18n="contact.addressLabel">Adresse</dt>
+          <dd>Alger, Algérie</dd>
+          <dt data-i18n="contact.hoursLabel">Horaires</dt>
+          <dd data-i18n="contact.hoursValue">Dimanche – Jeudi · 9h – 18h</dd>
+        </dl>
+        <div class="social-row">
+          <a class="whatsapp" href="https://wa.me/213550123456" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section-tight" id="faq" style="padding-block-end:80px">
+      <h2 class="section-title reveal" data-i18n="contact.faqTitle">Questions fréquentes</h2>
+      <div style="margin-block-start:22px;max-width:860px">
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span data-i18n="faq.q1">Comment se passe la livraison ?</span><span class="plus">+</span></button>
+          <div class="faq-a" data-i18n="faq.a1">Nous livrons dans les 58 wilayas avec Yalidine et ZR Express. Les frais dépendent de votre wilaya et sont confirmés par téléphone.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span data-i18n="faq.q2">Quels moyens de paiement acceptez-vous ?</span><span class="plus">+</span></button>
+          <div class="faq-a" data-i18n="faq.a2">Paiement à la livraison, BaridiMob / CCP, carte CIB et carte Edahabia.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span data-i18n="faq.q3">Puis-je retourner un produit ?</span><span class="plus">+</span></button>
+          <div class="faq-a" data-i18n="faq.a3">Signalez-nous tout problème dans les 48 heures suivant la réception. Chaque pièce étant unique, les retours sont étudiés au cas par cas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span data-i18n="faq.q4">Quel est le délai de livraison ?</span><span class="plus">+</span></button>
+          <div class="faq-a" data-i18n="faq.a4">Comptez généralement 2 à 7 jours selon votre wilaya. Les pièces sur commande peuvent prendre plus de temps.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span data-i18n="faq.q5">Puis-je commander une pièce personnalisée ?</span><span class="plus">+</span></button>
+          <div class="faq-a" data-i18n="faq.a5">Oui. Utilisez le formulaire de contact en précisant la taille, les couleurs et l'artisan souhaité.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 data-i18n="footer.help.title">Aide &amp; Contact</h3>
+        <ul>
+          <li><a href="contact.html#faq" data-i18n="footer.help.faq">FAQ</a></li>
+          <li><a href="commande.html" data-i18n="footer.help.shipping">Livraison / Retours</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pay.title">Paiement sécurisé</h3>
+        <ul>
+          <li data-i18n="footer.pay.methods">CIB · Edahabia · BaridiMob</li>
+          <li data-i18n="footer.pay.cod">Paiement à la livraison</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.ship.title">Livraison en Algérie</h3>
+        <ul>
+          <li><a href="commande.html" data-i18n="footer.ship.track">Suivi de commande</a></li>
+          <li><a href="a-propos.html" data-i18n="footer.ship.conditions">Conditions de livraison</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.social.title">Suivez-nous</h3>
+        <ul>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer.copyright">© 2026 Yadawi · Tous droits réservés · Mentions légales</div>
+  </footer>
+
+</body>
+</html>

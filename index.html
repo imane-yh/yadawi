@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yadawi : authentiques créations artisanales algériennes faites à la main.">
+  <title>Yadawi — L'art du fait main algérien</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+
+  <!-- ===== Header (shared by all pages) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Yadawi">
+        <span class="logo-mark">ي</span>
+        <span>
+          <span class="logo-name">Yadawi <span>يدوي</span></span>
+          <span class="logo-tagline" data-i18n="brand.tagline">ARTISANAT ALGÉRIEN</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="active" href="index.html" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+          <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+          <li><a href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- FR / AR switch -->
+        <div class="lang-switch" aria-label="Langue">
+          <button class="lang-option" type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <span aria-hidden="true">|</span>
+          <button class="lang-option" type="button" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <a class="icon-btn" id="search-btn" href="boutique.html" aria-label="Rechercher" data-i18n-aria="nav.search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        </a>
+        <a class="icon-btn" href="contact.html" aria-label="Mon compte" data-i18n-aria="nav.account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        </a>
+        <a class="icon-btn" href="commande.html" aria-label="Panier" data-i18n-aria="nav.cart">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2.4-8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+        <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+        <li><a href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 1. Hero ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-label" data-i18n="hero.label">LE VRAI SAVOIR-FAIRE ALGÉRIEN</span>
+        <h1><span data-i18n="hero.title1">L'art du fait main</span> <span class="gold" data-i18n="hero.title2">algérien</span></h1>
+        <p data-i18n="hero.text">Des pièces artisanales uniques, façonnées à la main par nos artisans locaux. Tradition, authenticité et histoire dans chaque création.</p>
+        <a class="btn btn-gold" href="boutique.html"><span data-i18n="hero.cta">Découvrir la boutique</span> <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="hero-badges">
+          <span data-i18n="hero.badge1">Artisans locaux</span>
+          <span data-i18n="hero.badge2">Produits authentiques</span>
+          <span data-i18n="hero.badge3">Livraison en Algérie</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Explorez notre artisanat ===== -->
+    <section class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow">YADAWI</span>
+        <h2 class="section-title" data-i18n="cats.title">Explorez notre artisanat</h2>
+        <p class="section-text" data-i18n="cats.text">Des savoir-faire transmis, des matières choisies avec soin.</p>
+      </div>
+      <div class="grid grid-5">
+        <a class="category-card reveal" href="boutique.html">
+          <img src="assets/2.jpeg" alt="Décoration artisanale" loading="lazy">
+          <span class="cat-label"><span data-i18n="cat.decor">Décoration</span><span class="circle">→</span></span>
+        </a>
+        <a class="category-card reveal" href="boutique.html">
+          <img src="assets/5.jpeg" alt="Bijoux traditionnels" loading="lazy">
+          <span class="cat-label"><span data-i18n="cat.jewelry">Bijoux</span><span class="circle">→</span></span>
+        </a>
+        <a class="category-card reveal" href="boutique.html">
+          <img src="assets/4.jpeg" alt="Textile brodé" loading="lazy">
+          <span class="cat-label"><span data-i18n="cat.textile">Textile</span><span class="circle">→</span></span>
+        </a>
+        <a class="category-card reveal" href="boutique.html">
+          <img src="assets/1.jpeg" alt="Poterie algérienne" loading="lazy">
+          <span class="cat-label"><span data-i18n="cat.pottery">Poterie</span><span class="circle">→</span></span>
+        </a>
+        <a class="category-card reveal" href="boutique.html">
+          <img src="assets/3.jpeg" alt="Idées cadeaux" loading="lazy">
+          <span class="cat-label"><span data-i18n="cat.gifts">Idées cadeaux</span><span class="circle">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 3. Nos coups de cœur ===== -->
+    <section class="section container" style="padding-block-start:0">
+      <div class="section-head reveal">
+        <span class="eyebrow">SÉLECTION</span>
+        <h2 class="section-title" data-i18n="featured.title">Nos coups de cœur</h2>
+        <p class="section-text" data-i18n="featured.text">Une sélection de pièces réalisées à la main par nos artisans.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="product-card reveal">
+          <div class="product-media"><img src="assets/1.jpeg" alt="Assiette artisanale" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Assiette artisanale</h3>
+            <div class="product-price">2 500 DA</div>
+            <a class="btn btn-outline btn-sm" href="produit.html?id=1" data-i18n="common.viewProduct">Voir le produit</a>
+          </div>
+        </article>
+        <article class="product-card reveal">
+          <div class="product-media"><img src="assets/2.jpeg" alt="Service à café palmiers" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Service à café palmiers</h3>
+            <div class="product-price">3 500 DA</div>
+            <a class="btn btn-outline btn-sm" href="produit.html?id=2" data-i18n="common.viewProduct">Voir le produit</a>
+          </div>
+        </article>
+        <article class="product-card reveal">
+          <div class="product-media"><img src="assets/5.jpeg" alt="Parure traditionnelle" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Parure traditionnelle</h3>
+            <div class="product-price">4 800 DA</div>
+            <a class="btn btn-outline btn-sm" href="produit.html?id=3" data-i18n="common.viewProduct">Voir le produit</a>
+          </div>
+        </article>
+        <article class="product-card reveal">
+          <div class="product-media"><img src="assets/2.jpeg" alt="Vase décoratif" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Vase décoratif</h3>
+            <div class="product-price">3 000 DA</div>
+            <a class="btn btn-outline btn-sm" href="produit.html?id=4" data-i18n="common.viewProduct">Voir le produit</a>
+          </div>
+        </article>
+      </div>
+      <div class="text-center" style="margin-block-start:30px">
+        <a class="btn btn-green reveal" href="boutique.html"><span data-i18n="common.allShop">Voir toute la boutique</span> <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ===== 4. Rencontrer les artisans ===== -->
+    <section class="section container" style="padding-block-start:0">
+      <div class="artisan-banner reveal">
+        <img src="assets/6.jpeg" alt="Broderie artisanale" loading="lazy">
+        <div class="banner-content">
+          <span class="eyebrow">SAVOIR-FAIRE</span>
+          <h2 data-i18n="banner.title">Rencontrer les artisans</h2>
+          <p data-i18n="banner.text">Potiers, brodeuses, bijoutiers, sculpteurs sur bois : découvrez les mains et les histoires derrière chaque pièce.</p>
+          <a class="btn btn-gold" href="artisans.html"><span data-i18n="banner.cta">Découvrir nos artisans</span> <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Pourquoi Yadawi ? ===== -->
+    <section class="section container" style="padding-block-start:0">
+      <div class="section-head text-center reveal">
+        <span class="eyebrow">LA DIFFÉRENCE</span>
+        <h2 class="section-title" data-i18n="why.title">Pourquoi Yadawi ?</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="info-card reveal">
+          <div class="info-icon">✦</div>
+          <h3 data-i18n="why.1.title">Savoir-faire local</h3>
+          <p data-i18n="why.1.text">Nous travaillons directement avec des artisans algériens et valorisons leur travail.</p>
+        </article>
+        <article class="info-card reveal">
+          <div class="info-icon">❖</div>
+          <h3 data-i18n="why.2.title">Créations originales</h3>
+          <p data-i18n="why.2.text">Chaque pièce est façonnée à la main : aucune création n'est parfaitement identique.</p>
+        </article>
+        <article class="info-card reveal">
+          <div class="info-icon">◇</div>
+          <h3 data-i18n="why.3.title">Informations transparentes</h3>
+          <p data-i18n="why.3.text">Prix, matériaux, dimensions et artisan sont indiqués clairement sur chaque fiche.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 6. Paiement sécurisé ===== -->
+    <section class="section-tight container" style="padding-block-end:70px">
+      <div class="payment-panel reveal">
+        <h2 class="section-title text-center" data-i18n="payment.title">Paiement sécurisé en Algérie</h2>
+        <div class="payment-pills" style="margin-block-start:24px">
+          <span class="pill" data-i18n="payment.cib">Carte CIB</span>
+          <span class="pill" data-i18n="payment.edahabia">Carte Edahabia</span>
+          <span class="pill" data-i18n="payment.baridimob">BaridiMob</span>
+          <span class="pill" data-i18n="payment.cod">Paiement à la livraison</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (shared by all pages) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 data-i18n="footer.help.title">Aide &amp; Contact</h3>
+        <ul>
+          <li><a href="contact.html#faq" data-i18n="footer.help.faq">FAQ</a></li>
+          <li><a href="commande.html" data-i18n="footer.help.shipping">Livraison / Retours</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pay.title">Paiement sécurisé</h3>
+        <ul>
+          <li data-i18n="footer.pay.methods">CIB · Edahabia · BaridiMob</li>
+          <li data-i18n="footer.pay.cod">Paiement à la livraison</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.ship.title">Livraison en Algérie</h3>
+        <ul>
+          <li><a href="commande.html" data-i18n="footer.ship.track">Suivi de commande</a></li>
+          <li><a href="a-propos.html" data-i18n="footer.ship.conditions">Conditions de livraison</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.social.title">Suivez-nous</h3>
+        <ul>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer.copyright">© 2026 Yadawi · Tous droits réservés · Mentions légales</div>
+  </footer>
+
+</body>
+</html>

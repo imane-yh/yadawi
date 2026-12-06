@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finaliser votre commande sur Yadawi.">
+  <title>Ma commande — Yadawi</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="commande">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Yadawi">
+        <span class="logo-mark">ي</span>
+        <span>
+          <span class="logo-name">Yadawi <span>يدوي</span></span>
+          <span class="logo-tagline" data-i18n="brand.tagline">ARTISANAT ALGÉRIEN</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+          <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+          <li><a href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Langue">
+          <button class="lang-option" type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <span aria-hidden="true">|</span>
+          <button class="lang-option" type="button" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <a class="icon-btn" id="search-btn" href="boutique.html" aria-label="Rechercher" data-i18n-aria="nav.search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        </a>
+        <a class="icon-btn" href="contact.html" aria-label="Mon compte" data-i18n-aria="nav.account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        </a>
+        <a class="icon-btn" href="commande.html" aria-label="Panier" data-i18n-aria="nav.cart">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2.4-8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="boutique.html" data-i18n="nav.shop">Boutique</a></li>
+        <li><a href="artisans.html" data-i18n="nav.artisans">Nos artisans</a></li>
+        <li><a href="a-propos.html" data-i18n="nav.about">À propos</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow">YADAWI</span>
+      <h1 data-i18n="order.title">Ma commande</h1>
+    </section>
+
+    <!-- Empty cart message -->
+    <section id="cart-empty" class="panel empty-state hidden" style="margin-block-end:60px">
+      <div class="big">◇</div>
+      <h2 data-i18n="order.empty">Votre panier est vide</h2>
+      <p class="muted" data-i18n="order.emptyText">Découvrez nos créations et ajoutez un produit pour commencer.</p>
+      <a class="btn btn-gold" href="boutique.html"><span data-i18n="hero.cta">Découvrir la boutique</span> <span class="arrow" aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Confirmation screen -->
+    <section id="order-success" class="panel success-screen hidden" style="margin-block:30px 70px">
+      <div class="check">✓</div>
+      <h2 data-i18n="order.thanks">Commande enregistrée</h2>
+      <p id="success-text"></p>
+      <a class="btn btn-green" href="index.html" data-i18n="nav.home">Accueil</a>
+    </section>
+
+    <!-- ===== Cart + order form ===== -->
+    <div class="order-layout" id="order-layout">
+      <!-- Left: cart summary -->
+      <section class="panel">
+        <h2 data-i18n="order.summary">Récapitulatif de la commande</h2>
+        <div id="cart-lines"></div>
+        <div class="totals">
+          <div><span data-i18n="order.subtotal">Sous-total</span><strong id="cart-subtotal">0 DA</strong></div>
+          <div><span data-i18n="order.fee">Livraison</span><strong id="cart-fee" class="muted">selon la wilaya</strong></div>
+          <div class="grand"><span data-i18n="order.total">Total</span><strong id="cart-total">0 DA</strong></div>
+        </div>
+      </section>
+
+      <!-- Right: customer form -->
+      <section class="panel" id="order-form-panel">
+        <h2 data-i18n="order.formTitle">Vos coordonnées</h2>
+        <form id="order-form" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fullName" data-i18n="field.fullName">Nom complet</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name">
+              <span class="field-error" id="error-fullName"></span>
+            </div>
+            <div class="field">
+              <label for="phone" data-i18n="field.phone">Téléphone</label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel">
+              <span class="field-error" id="error-phone"></span>
+            </div>
+            <div class="field">
+              <label for="wilaya" data-i18n="field.wilaya">Wilaya</label>
+              <select id="wilaya" name="wilaya">
+                <option value="" data-i18n="field.wilaya">Wilaya</option>
+              </select>
+              <span class="field-error" id="error-wilaya"></span>
+            </div>
+            <div class="field">
+              <label for="commune" data-i18n="field.commune">Commune</label>
+              <input id="commune" name="commune" type="text">
+              <span class="field-error" id="error-commune"></span>
+            </div>
+            <div class="field">
+              <label for="address" data-i18n="field.address">Adresse</label>
+              <input id="address" name="address" type="text" autocomplete="street-address">
+              <span class="field-error" id="error-address"></span>
+            </div>
+
+            <div class="field full">
+              <span class="form-group-title" data-i18n="field.deliveryMode">Mode de livraison</span>
+              <div class="radio-list">
+                <label class="radio-item"><input type="radio" name="delivery" value="Domicile" checked> <span data-i18n="field.home">Domicile</span></label>
+                <label class="radio-item"><input type="radio" name="delivery" value="Point relais"> <span data-i18n="field.relay">Point relais</span></label>
+              </div>
+            </div>
+
+            <div class="field full">
+              <span class="form-group-title" data-i18n="field.paymentMode">Mode de paiement</span>
+              <div class="radio-list">
+                <label class="radio-item"><input type="radio" name="payment" value="Paiement à la livraison" checked> <span data-i18n="payment.cod">Paiement à la livraison</span></label>
+                <label class="radio-item"><input type="radio" name="payment" value="BaridiMob / CCP"> <span data-i18n="payment.baridimob">BaridiMob</span></label>
+                <label class="radio-item"><input type="radio" name="payment" value="Carte CIB"> <span data-i18n="payment.cib">Carte CIB</span></label>
+                <label class="radio-item"><input type="radio" name="payment" value="Carte Edahabia"> <span data-i18n="payment.edahabia">Carte Edahabia</span></label>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="notes" data-i18n="field.notes">Notes (facultatif)</label>
+              <textarea id="notes" name="notes"></textarea>
+            </div>
+          </div>
+
+          <p class="info-note" data-i18n="order.info">Livraison par Yalidine et ZR Express dans toute l'Algérie.</p>
+          <button class="btn btn-gold btn-block" type="submit" data-i18n="order.submit">Confirmer ma commande</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 data-i18n="footer.help.title">Aide &amp; Contact</h3>
+        <ul>
+          <li><a href="contact.html#faq" data-i18n="footer.help.faq">FAQ</a></li>
+          <li><a href="commande.html" data-i18n="footer.help.shipping">Livraison / Retours</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pay.title">Paiement sécurisé</h3>
+        <ul>
+          <li data-i18n="footer.pay.methods">CIB · Edahabia · BaridiMob</li>
+          <li data-i18n="footer.pay.cod">Paiement à la livraison</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.ship.title">Livraison en Algérie</h3>
+        <ul>
+          <li><a href="commande.html" data-i18n="footer.ship.track">Suivi de commande</a></li>
+          <li><a href="a-propos.html" data-i18n="footer.ship.conditions">Conditions de livraison</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.social.title">Suivez-nous</h3>
+        <ul>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer.copyright">© 2026 Yadawi · Tous droits réservés · Mentions légales</div>
+  </footer>
+
+</body>
+</html>

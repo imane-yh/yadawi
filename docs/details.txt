@@ -1,0 +1,72 @@
+
+
+Build only the home page (index.html) for "Yadawi (يدوي)", a French website selling authentic Algerian handmade crafts. Use plain HTML5, CSS3 and vanilla JavaScript only (no React, no Tailwind). Put the styles in style.css and the scripts in script.js. Write simple comments and use semantic HTML. The page must be responsive (mobile-first).
+
+COLORS: deep green #1A2B22, gold #C8923F, cream #EFE5D0, dark brown #2A1A0E, red #8C2F2A. FONT: DM Sans (Google Fonts). STYLE: warm, premium, authentic; dark green header and footer, cream background, gold buttons, rounded cards.
+
+HEADER: logo "Yadawi يدوي" with the line "ARTISANAT ALGÉRIEN". Menu: Accueil, Boutique, Nos artisans, À propos, Contact. Icons: search, account, cart. Hamburger menu on mobile.
+
+HOME PAGE, in this order:
+1. Hero with a dark overlay on a photo of Algerian crafts. Small gold label "LE VRAI SAVOIR-FAIRE ALGÉRIEN". Title "L'art du fait main" and "algérien" in gold. Text: "Des pièces artisanales uniques, façonnées à la main par nos artisans locaux. Tradition, authenticité et histoire dans chaque création." Button "Découvrir la boutique →". Three badges: Artisans locaux, Produits authentiques, Livraison en Algérie.
+2. Section "Explorez notre artisanat" with 5 image cards: Décoration, Bijoux, Textile, Poterie, Idées cadeaux.
+3. Section "Nos coups de cœur" with 4 product cards (image, name, price, button "Voir le produit"): Assiette artisanale 2 500 DA; Service à café palmiers 3 500 DA; Parure traditionnelle 4 800 DA; Vase décoratif 3 000 DA. Then a button "Voir toute la boutique →".
+4. Dark green banner "Rencontrer les artisans" with an image, the text "Potiers, brodeuses, bijoutiers, sculpteurs sur bois : découvrez les mains et les histoires derrière chaque pièce." and a button "Découvrir nos artisans →".
+5. Section "Pourquoi Yadawi ?" with 3 columns: Savoir-faire local; Créations originales; Informations transparentes (one short sentence each).
+6. Section "Paiement sécurisé en Algérie" with 4 pills: Carte CIB, Carte Edahabia, BaridiMob, Paiement à la livraison.
+7. Footer with 4 columns: Aide & Contact (FAQ, Livraison / Retours); Paiement sécurisé (CIB · Edahabia · BaridiMob, Paiement à la livraison); Livraison en Algérie (Suivi de commande, Conditions de livraison); Suivez-nous (Instagram, Facebook, TikTok). Bottom line: "© 2026 Yadawi · Tous droits réservés · Mentions légales".
+
+Use placeholder images (Unsplash) of Algerian pottery, jewelry, textiles and wood boxes. Add a short, simple mobile menu script in script.js.
+Now create the third page: produit.html (product detail page), with the same header, footer, colors and style as the other pages (css in style.css, js in script.js, plain HTML/CSS/JS only).
+
+The page must be dynamic: it reads the product id from the URL (for example produit.html?id=3) and displays the matching product from the same JavaScript products array used in boutique.html. Move this array into a shared file (js/products.js) so both pages use it. Each product needs: id, name, category, price (DA), region, artisan name, materials, dimensions, availability, description, image.
+
+Layout:
+1. Breadcrumb: Accueil > Boutique > product name.
+2. Two columns on desktop (stacked on mobile):
+   - Left: large product image with 3 small thumbnails below (reuse the same photos) that change the main image on click.
+   - Right: product name, price in DA, category badge, availability badge (green "En stock" or red "Sur commande"), short description, a details list (Matériaux, Dimensions, Région, Artisan), a quantity selector (- / number / +), a gold button "Ajouter au panier" and a dark green button "Commander maintenant".
+3. Artisan card: photo (broderie.jpg), name, wilaya, craft, and two lines about the artisan's know-how. Button "Voir le profil".
+4. Section "Livraison et paiement": Paiement à la livraison, BaridiMob / CCP, Carte CIB, Carte Edahabia; delivery by Yalidine and ZR Express in all wilayas.
+5. Section "Produits similaires": 4 cards from the same category.
+6. If the id does not exist, show "Produit introuvable" with a button back to the shop.
+
+JavaScript: "Ajouter au panier" saves the product and quantity in localStorage and updates the cart counter in the header on every page. Show a small confirmation message ("Produit ajouté au panier"). Also make the "Voir le produit" buttons on the home page and in boutique.html link to produit.html?id=X.
+Add simple comments in the code.Now create the order page and the bilingual system, with the same header, footer, colors and style (css in style.css, js in script.js, plain HTML/CSS/JS only).
+
+1. commande.html ("Ma commande")
+- Left column: cart summary read from localStorage. Each line shows image, name, unit price, quantity with - / + buttons, line total and a remove button. Below: subtotal, delivery fee (display "selon la wilaya"), and total in DA. If the cart is empty, show "Votre panier est vide" and a button to the shop.
+- Right column: order form with nom complet, téléphone (10 digits), wilaya (dropdown with the 58 Algerian wilayas), commune, adresse, mode de livraison (Domicile / Point relais), mode de paiement as radio buttons (Paiement à la livraison, BaridiMob / CCP, Carte CIB, Carte Edahabia), and a notes field.
+- Show a small info text: "Livraison par Yalidine et ZR Express dans toute l'Algérie."
+- JavaScript validation with red messages under each field. On valid submit: show a confirmation screen "Merci ! Votre commande n° YDW-XXXX a bien été enregistrée. Nous vous appelons pour la confirmer." with a generated order number, then empty the cart and reset the header counter.
+- Make the header cart icon link to this page.
+
+2. Bilingual FR / AR switch on ALL pages
+- Add a "FR | عربي" toggle button in the header.
+- Create js/translations.js with an object fr and ar. Every translatable text in the HTML uses a data-i18n="key" attribute, and JavaScript replaces the text when the language changes. Translate the header, footer, home page, buttons, form labels and error messages (product names and descriptions can stay in French).
+- When Arabic is chosen: set <html lang="ar" dir="rtl">, use the font Cairo (Google Fonts), and mirror the layout properly (use CSS logical properties like margin-inline-start, and flip arrows → to ←).
+- Save the language in localStorage so it stays on every page.
+
+Add simple comments in the code.Now create three more pages with the same header, footer, colors and style (css in style.css, js in script.js, plain HTML/CSS/JS only).
+
+1. artisans.html ("Nos artisans")
+- Intro title and one sentence: "Les mains et les histoires derrière chaque pièce."
+- Filter buttons by craft: Tous, Poterie, Bijoux, Broderie, Textile, Bois.
+- A responsive grid of 8 sample artisan cards (use the uploaded photos, with object-fit: cover): name, wilaya, craft, a short 2-line story, and a button "Voir ses créations" that links to boutique.html. Use realistic Algerian first names and wilayas (for example Tizi Ouzou, Ghardaïa, Tlemcen, Constantine, Batna, Béjaïa).
+- Filtering works with JavaScript.
+- Bottom banner: "Vous êtes artisan ? Rejoignez Yadawi" with a button linking to contact.html.
+
+2. a-propos.html ("À propos")
+- Hero with the title "L'artisanat algérien mérite d'être vu" and a photo.
+- Section "Notre mission": promote Algerian handmade crafts and connect artisans with customers in a clear, reliable way.
+- Section "Nos valeurs": 4 cards (Authenticité, Transparence, Savoir-faire local, Confiance).
+- Section "Comment ça marche": 4 numbered steps (Choisir un produit, Passer commande, Confirmation par téléphone, Livraison dans votre wilaya).
+- Section "L'équipe": 3 cards with a placeholder photo, name and role (leave names easy to edit).
+- A counter section with 3 animated numbers (artisans, produits, wilayas livrées) using JavaScript.
+
+3. contact.html ("Contact")
+- Two columns on desktop, stacked on mobile.
+- Left: contact form (nom, email, téléphone, sujet dropdown, message). JavaScript validation: required fields, valid email, phone with 10 digits, clear red error messages under each field, and a green success message "Merci ! Votre message a bien été envoyé." after submit (no real sending needed, just reset the form).
+- Right: contact info (téléphone, email, adresse, horaires), a green "WhatsApp" button, Instagram, Facebook and TikTok links.
+- Below: FAQ with 5 questions as accordions opened with JavaScript (livraison, paiement, retours, délais, commande personnalisée).
+
+Make sure all header and footer links now point to the right pages. Add simple comments in the code.Step 6 is exporting, testing, fixing and putting the site online. First check that commande.html works and that the FR/AR switch flips the page to right-to-left.
